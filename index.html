@@ -270,7 +270,7 @@ body {
   color: #555;
   margin-top: 10px;
 }
-  .fairy-light{
+.fairy-light{
 position:fixed;
 top:0;
 left:0;
@@ -758,6 +758,23 @@ filter:brightness(1.8);
 .polaroid-item:nth-child(4n+3)::before { background: rgba(255, 243, 196, 0.6); transform: translateX(-50%) rotate(-1deg); } 
 .polaroid-item:nth-child(4n+4)::before { background: rgba(228, 212, 245, 0.5); transform: translateX(-47%) rotate(4deg); }  
 
+.reason-box{
+max-width:700px;
+margin:auto;
+text-align:center;
+background:white;
+padding:40px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+#reasonText{
+font-size:28px;
+font-family:'Caveat', cursive;
+color:#d16a89;
+margin-bottom:25px;
+}
+
 /* ================= PHOTO LIGHTBOX ================= */
 .lightbox {
   display: none;
@@ -781,10 +798,36 @@ filter:brightness(1.8);
   color: white;
   cursor: pointer;
 }
+to{
+transform:scale(1);
+opacity:1;
+}
+.ending{
+text-align:center;
+background:
+linear-gradient(
+180deg,
+#1a1a2e,
+#16213e,
+#0f3460
+);
+
+color:white;
+border-radius:30px;
+margin:50px 20px;
+}
+
+.ending h3{
+margin-top:30px;
+font-size:30px;
+font-family:'Caveat', cursive;
+}
 </style>
 </head>
 
 <body>
+
+  <div class="fairy-light"></div>
 
 <!-- ================= NEW PREMIUM ENVELOPE OPENING ================= -->
 <div id="opening">
@@ -924,6 +967,51 @@ filter:brightness(1.8);
     <div class="polaroid-item" onclick="openGallery(8)"><img src="foto9.jpg"><p>Semoga selalu melangkah bersama 🌹</p></div>
     <div class="polaroid-item" onclick="openGallery(9)"><img src="foto10.jpg"><p>I Love You More ❤️</p></div>
   </div>
+</section>
+
+<section class="section fade-up">
+
+<h2 class="title">
+100 Reasons Why I Love You ❤️
+</h2>
+
+<div class="reason-box">
+
+<p id="reasonText">
+Klik tombol di bawah ❤️
+</p>
+
+<button class="wish-btn"
+onclick="showReason()">
+
+❤️ Tampilkan Alasan
+
+</button>
+
+</div>
+
+</section>
+<section class="section fade-up ending">
+
+<h2 class="title">
+For The End ❤️
+</h2>
+
+<p>
+Terima kasih sudah hadir
+di hidupku.
+
+Terima kasih sudah menjadi
+bagian dari cerita yang indah.
+
+Semoga semua langkahmu
+selalu dipenuhi kebahagiaan.
+</p>
+
+<h3>
+I Love You Always ❤️
+</h3>
+
 </section>
 
 <div id="lightbox" class="lightbox" onclick="closeGallery()">
@@ -1089,6 +1177,7 @@ let micStream = null;
 let micContext = null;
 let micAnalyser = null;
 let micModeActive = false;
+let animationFrameId = null; // Untuk mengontrol stop-start animasi deteksi
 
 function toggleMicMode() {
   initAudio();
@@ -1128,25 +1217,29 @@ function toggleMicMode() {
 }
 
 function detectMicBlow() {
+  console.log("detectMicBlow berjalan");
+
   if (!micModeActive) return;
-  if (document.getElementById("flame").innerHTML === "💨") return; // Lilin sudah padam
-  
-  const data = new Uint8Array(micAnalyser.frequencyBinCount);
-  micAnalyser.getByteFrequencyData(data);
-  
-  let sum = 0;
-  for (let i = 0; i < data.length; i++) {
-    sum += data[i];
+
+  const data = new Uint8Array(micAnalyser.fftSize);
+  micAnalyser.getByteTimeDomainData(data);
+
+  let volume = 0;
+  for(let i = 0; i < data.length; i++){
+      volume += Math.abs(data[i] - 128);
   }
-  let avg = sum / data.length;
-  
-  // Jika intensitas suara tiupan/desis melebihi ambang batas
-  if (avg > 58) {
-    blowCandle();
-    toggleMicMode(); // Matikan mic otomatis setelah berhasil ditiup
-  } else {
-    requestAnimationFrame(detectMicBlow);
+  volume /= data.length;
+
+  console.log("Volume terdeteksi:", volume); // Untuk memantau volume di console log
+
+  // PERBAIKAN: Mengubah ambang batas dari 58 menjadi kisaran 15 - 20 agar lebih sensitif
+  if(volume > 15){ 
+      blowCandleManual();
+      toggleMicMode(); // Matikan mic setelah berhasil ditiup
+      return;
   }
+
+  requestAnimationFrame(detectMicBlow);
 }
 
 function blowCandleManual() {
@@ -1162,10 +1255,12 @@ function blowCandle(){
   
   playBlowAndSparkSound(); // Bunyi Whoosh tiup & chime magis berkilau
   
-  confetti({ 
-  particleCount: 250, 
-  spread: 120, 
-  origin: { y: 0.6 } });
+confetti({
+particleCount:400,
+spread:180,
+origin:{y:0.6}
+});
+
 }
 
 
@@ -1298,6 +1393,41 @@ function openGallery(index){
 function closeGallery(){
   document.getElementById("lightbox").style.display = "none";
 }
+
+const reasons = [
+
+"Karena senyummu menenangkan ❤️",
+
+"Karena kamu selalu berusaha",
+
+"Karena kamu membuat hari biasa menjadi istimewa",
+
+"Karena kamu perhatian",
+
+"Karena kamu sabar",
+
+"Karena kamu lucu",
+
+"Karena kamu adalah rumah",
+
+"Karena kamu membuatku merasa dicintai",
+
+"Karena kamu selalu mendukungku",
+
+"Karena aku mencintaimu"
+
+];
+
+function showReason(){
+
+const random =
+reasons[Math.floor(Math.random()*reasons.length)];
+
+document.getElementById("reasonText")
+.innerHTML = random;
+
+}
 </script>
+</div>
 </body>
 </html>
