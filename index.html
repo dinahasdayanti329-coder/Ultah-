@@ -270,6 +270,30 @@ body {
   color: #555;
   margin-top: 10px;
 }
+  .fairy-light{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:5px;
+background:
+linear-gradient(
+90deg,
+#ffb6c1,
+#fff176,
+#b39ddb,
+#80deea,
+#ffb6c1
+);
+animation: glow 3s infinite;
+z-index:9999;
+}
+
+@keyframes glow{
+50%{
+filter:brightness(1.8);
+}
+}
 
 /* ================= MUSIC FLOATING BUTTON ================= */
 #musicBtn {
