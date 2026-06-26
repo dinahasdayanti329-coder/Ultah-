@@ -6,7 +6,6 @@
 
 <title>Happy Birthday Aswin Juniansyah ❤️</title>
 
-<!-- FONT: Playfair Display untuk kesan mewah, Caveat untuk tulisan tangan estetik, Poppins untuk kenyamanan membaca -->
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
@@ -21,11 +20,10 @@
 
 body {
   font-family: 'Poppins', sans-serif;
-  /* Latar belakang gradasi ultra premium yang memudar mulus, memberikan kedalaman visual */
   background: linear-gradient(180deg, #fff5f7 0%, #fffbfd 50%, #fffdf9 100%);
   overflow-x: hidden;
   color: #555;
-  perspective: 1000px; /* Diperlukan untuk efek 3D di seluruh halaman */
+  perspective: 1000px;
 }
 
 /* ===== FADE-UP SCROLL ANIMATION EFFECTS ===== */
@@ -50,11 +48,26 @@ body {
   to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
 }
 
-/* ================= 1. PREMIUM ENVELOPE OPENING (REALISTIC WAX SEAL) ================= */
+/* ================= FIX CSS: KERTAS CONFETTI PASTI MUNCUL ================= */
+.kertas-confetti {
+  position: fixed !important;
+  top: -20px; 
+  display: block !important;
+  pointer-events: none !important;
+  z-index: 9999999 !important; 
+  border-radius: 2px;
+  animation: jatuhKertas linear forwards;
+}
+@keyframes jatuhKertas {
+  0% { transform: translateY(0px) rotate(0deg) translateX(0px); opacity: 1; }
+  50% { transform: translateY(50vh) rotate(180deg) translateX(30px); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(360deg) translateX(-30px); opacity: 0; }
+}
+
+/* ================= 1. PREMIUM ENVELOPE OPENING ================= */
 #opening {
   position: fixed;
   inset: 0;
-  /* Mesh gradasi modern romantis */
   background: radial-gradient(circle at 20% 30%, #ffd1dc 0%, transparent 40%),
               radial-gradient(circle at 80% 70%, #e8caff 0%, transparent 40%),
               linear-gradient(135deg, #ffeff4 0%, #f3e5ff 100%);
@@ -94,7 +107,6 @@ body {
   height: 280px;
   background: #ffffff;
   border-radius: 0 0 20px 20px;
-  /* Efek bayangan ganda murni melayang */
   box-shadow: 0 30px 70px rgba(209, 106, 137, 0.25), 
               0 10px 20px rgba(0,0,0,0.06);
   display: flex;
@@ -158,7 +170,6 @@ body {
   color: #777;
 }
 
-/* Tombol Wax Seal Berdenyut yang Interaktif */
 .wax-seal {
   position: absolute;
   bottom: -25px;
@@ -194,7 +205,6 @@ body {
   100% { transform: scale(1); }
 }
 
-/* Animasi ketika amplop dibuka */
 #opening.open-envelope {
   opacity: 0;
   visibility: hidden;
@@ -205,7 +215,7 @@ body {
   z-index: 1;
 }
 
-/* ================= 2. CINEMATIC HERO (CROSS-FADE SLIDESHOW) ================= */
+/* ================= 2. CINEMATIC HERO ================= */
 .hero {
   height: 100vh;
   position: relative;
@@ -222,7 +232,6 @@ body {
   z-index: 1;
 }
 
-/* Ken Burns Transition Effect untuk Slideshow Halus */
 .hero-slide {
   position: absolute;
   inset: 0;
@@ -233,7 +242,7 @@ body {
   transform: scale(1);
 }
 .hero-slide.active {
-  opacity: 0.35; /* Keep background low opacity to keep text legible */
+  opacity: 0.35;
   transform: scale(1.05);
 }
 
@@ -270,29 +279,20 @@ body {
   color: #555;
   margin-top: 10px;
 }
+
 .fairy-light{
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:5px;
-background:
-linear-gradient(
-90deg,
-#ffb6c1,
-#fff176,
-#b39ddb,
-#80deea,
-#ffb6c1
-);
-animation: glow 3s infinite;
-z-index:9999;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:5px;
+  background: linear-gradient(90deg, #ffb6c1, #fff176, #b39ddb, #80deea, #ffb6c1);
+  animation: glow 3s infinite;
+  z-index:9999;
 }
 
 @keyframes glow{
-50%{
-filter:brightness(1.8);
-}
+  50%{ filter:brightness(1.8); }
 }
 
 /* ================= MUSIC FLOATING BUTTON ================= */
@@ -326,7 +326,12 @@ filter:brightness(1.8);
   font-style: italic;
 }
 
-/* ================= 3. CAKE & INTERACTIVE MIC BLOW ================= */
+/* ================= 3. CAKE SECTION ================= */
+.cake-section {
+  padding: 80px 20px;
+  position: relative;
+  z-index: 998; 
+}
 .cake-container {
   text-align: center;
   position: relative;
@@ -442,7 +447,6 @@ filter:brightness(1.8);
   border-radius: 2px;
 }
 
-/* Blow Controls with Microphone blowing Sensor option */
 .blow-controls {
   display: flex;
   flex-direction: column;
@@ -467,23 +471,7 @@ filter:brightness(1.8);
   transform: scale(1.05);
 }
 
-.mic-toggle-btn {
-  padding: 8px 18px;
-  border: 1px solid #d16a89;
-  border-radius: 30px;
-  background: transparent;
-  color: #d16a89;
-  cursor: pointer;
-  font-size: 13px;
-  transition: 0.3s;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.mic-toggle-btn.active {
-  background: rgba(209, 106, 137, 0.1);
-  box-shadow: 0 0 10px rgba(209, 106, 137, 0.2);
-}
+
 
 #wishMessage {
   display: none;
@@ -500,7 +488,7 @@ filter:brightness(1.8);
   100% { transform: scale(1); }
 }
 
-/* ================= 4. OUR STORY (STRIKING KRONOLOGIS TIMELINE) ================= */
+/* ================= 4. OUR STORY ================= */
 .timeline-container {
   position: relative;
   max-width: 850px;
@@ -580,7 +568,7 @@ filter:brightness(1.8);
   .timeline-block.left .timeline-icon, .timeline-block.right .timeline-icon { left: 12px; }
 }
 
-/* ================= 5. INTERACTIVE 3D ENVELOPE & REALISTIC LETTER ================= */
+/* ================= 5. INTERACTIVE 3D ENVELOPE & LETTER ================= */
 .letter-section {
   display: flex;
   justify-content: center;
@@ -588,7 +576,6 @@ filter:brightness(1.8);
   flex-direction: column;
 }
 
-/* Realistic 3D Envelope Container */
 .envelope-3d-container {
   position: relative;
   width: 100%;
@@ -632,7 +619,6 @@ filter:brightness(1.8);
   }
 }
 
-/* Rotates Flap Upward on Open */
 .envelope-card.open .envelope-card-flap {
   transform: rotateX(180deg);
   z-index: 1;
@@ -649,7 +635,6 @@ filter:brightness(1.8);
   z-index: 3;
 }
 
-/* The Letter Paper inside that physically slides up */
 .letter-paper {
   position: absolute;
   bottom: 10px;
@@ -665,7 +650,6 @@ filter:brightness(1.8);
   transform: translateY(0);
 }
 
-/* Slide Out Animation Trigger */
 .envelope-card.open .letter-paper {
   transform: translateY(-260px);
   z-index: 4;
@@ -686,7 +670,6 @@ filter:brightness(1.8);
   color: #444;
 }
 
-/* Prompt Hint */
 .open-hint {
   text-align: center;
   font-size: 14px;
@@ -696,7 +679,7 @@ filter:brightness(1.8);
   letter-spacing: 1px;
 }
 
-/* ================= 6. MEMORIES POLAROID GRID (3D CARD HOVER) ================= */
+/* ================= 6. MEMORIES POLAROID GRID ================= */
 .polaroid-grid {
   display: flex;
   flex-wrap: wrap;
@@ -704,10 +687,9 @@ filter:brightness(1.8);
   gap: 30px;
   max-width: 1000px;
   margin: 30px auto;
-  perspective: 1200px; /* 3D context for tilt effect */
+  perspective: 1200px;
 }
 
-/* Realistic Glossy Polaroid with 3D tilts */
 .polaroid-item {
   background: white;
   padding: 12px 12px 24px 12px;
@@ -724,7 +706,7 @@ filter:brightness(1.8);
   width: 100%;
   height: 200px;
   object-fit: cover;
-  pointer-events: none; /* Prevents dragging interference with tilt */
+  pointer-events: none;
 }
 
 .polaroid-item p {
@@ -735,12 +717,10 @@ filter:brightness(1.8);
   margin-top: 15px;
 }
 
-/* Natural Rotations */
 .polaroid-item:nth-child(odd) { transform: rotate(-2.5deg); }
 .polaroid-item:nth-child(even) { transform: rotate(3deg); }
 .polaroid-item:nth-child(3n) { transform: rotate(-1.5deg); }
 
-/* Washi-Tape Accents */
 .polaroid-item::before {
   content: '';
   position: absolute;
@@ -759,20 +739,20 @@ filter:brightness(1.8);
 .polaroid-item:nth-child(4n+4)::before { background: rgba(228, 212, 245, 0.5); transform: translateX(-47%) rotate(4deg); }  
 
 .reason-box{
-max-width:700px;
-margin:auto;
-text-align:center;
-background:white;
-padding:40px;
-border-radius:25px;
-box-shadow:0 10px 30px rgba(0,0,0,.08);
+  max-width:700px;
+  margin:auto;
+  text-align:center;
+  background:white;
+  padding:40px;
+  border-radius:25px;
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
 }
 
 #reasonText{
-font-size:28px;
-font-family:'Caveat', cursive;
-color:#d16a89;
-margin-bottom:25px;
+  font-size:28px;
+  font-family:'Caveat', cursive;
+  color:#d16a89;
+  margin-bottom:25px;
 }
 
 /* ================= PHOTO LIGHTBOX ================= */
@@ -798,40 +778,28 @@ margin-bottom:25px;
   color: white;
   cursor: pointer;
 }
-to{
-transform:scale(1);
-opacity:1;
-}
-.ending{
-text-align:center;
-background:
-linear-gradient(
-180deg,
-#1a1a2e,
-#16213e,
-#0f3460
-);
 
-color:white;
-border-radius:30px;
-margin:50px 20px;
+.ending{
+  text-align:center;
+  background: linear-gradient(180deg, #1a1a2e, #16213e, #0f3460);
+  color:white;
+  border-radius:30px;
+  margin:50px 20px;
 }
 
 .ending h3{
-margin-top:30px;
-font-size:30px;
-font-family:'Caveat', cursive;
+  margin-top:30px;
+  font-size:30px;
+  font-family:'Caveat', cursive;
 }
 </style>
 </head>
 
 <body>
 
-  <div class="fairy-light"></div>
+<div class="fairy-light"></div>
 
-<!-- ================= NEW PREMIUM ENVELOPE OPENING ================= -->
 <div id="opening">
-  <!-- Elemen Wadah Bintang Berkilau -->
   <div class="bg-glows" id="starContainer"></div>
 
   <div class="envelope-wrapper">
@@ -851,14 +819,12 @@ font-family:'Caveat', cursive;
 </div>
 
 <section class="hero">
-  <!-- Smooth Cross-fade Slideshow Container -->
   <div class="slideshow-container" id="slideshow"></div>
   
   <div class="hero-content">
     <p>To The Love Of My Life</p>
     <h1>Aswin Juniansyah</h1>
-    <h2>29 Juni 2003</h2>
-    <p>Hadiah kecil yang dibuat dengan ketulusan cinta ❤️</p>
+    <p>💖Sebuah hadiah kecil yang dibuat dengan penuh cinta💖</p>
   </div>
 </section>
 
@@ -868,7 +834,7 @@ font-family:'Caveat', cursive;
 
 <button id="musicBtn">🎵</button>
 
-<section class="section fade-up">
+<section class="cake-section">
   <h2 class="title">Make A Wish</h2>
   <div class="cake-container">
     <div class="cake-wrapper">
@@ -879,24 +845,18 @@ font-family:'Caveat', cursive;
       <div class="layer3"><div class="ribbon-left"></div><div class="ribbon-right"></div></div>
     </div>
     
-    <!-- Tiupan Controls (With Live mic option) -->
     <div class="blow-controls">
-      <button class="wish-btn" onclick="blowCandleManual()">💨 Tiup Lilinnya</button>
-      <button class="mic-toggle-btn" id="micToggleBtn" onclick="toggleMicMode()">
-        🎙️ <span id="micBtnText">Aktifkan Tiupan Mikrofon</span>
-      </button>
-    </div>
-    
-    <p id="wishMessage">🎉 Yeay! Happy Birthday Junii sayang ❤️</p>
+      <button class="wish-btn" onclick="blowCandleManual()">Tiup Lilin</button>
+</div>
+
+    <p id="wishMessage">🎉💖 Yeay! Happy Birthday Sayangku 💖🎉</p>
   </div>
 </section>
 
-<!-- ================= TIMELINE SECTION ================= -->
 <section class="section fade-up">
   <h2 class="title">Our Story 💕</h2>
 
   <div class="timeline-container">
-    
     <div class="timeline-block left">
       <div class="timeline-icon">👋</div>
       <div class="timeline-card">
@@ -925,14 +885,12 @@ font-family:'Caveat', cursive;
       <div class="timeline-icon">🎂</div>
       <div class="timeline-card">
         <h3>Menuju Usia Barumu</h3>
-        <div class="counter-text" id="birthdayCountdown">Hari yang istimewa bagimu dan juga bagiku, bersiap menyambut usia ke-23 dalam <b>... hari</b> lagi.</div>
+        <div class="counter-text" id="birthdayCountdown">Hari yang istimewa bagimu dan juga bagiku, bersiap menyambut usia barumu yang ke-23 dalam <b>... hari</b> lagi.</div>
       </div>
     </div>
-
   </div>
 </section>
 
-<!-- ================= REALISTIC SLIDING LETTER ================= -->
 <section class="section fade-up letter-section">
   <h2 class="title">A Letter For You 💌</h2>
   <div class="open-hint">Klik Amplop untuk Mengeluarkan Surat..</div>
@@ -941,7 +899,6 @@ font-family:'Caveat', cursive;
     <div class="envelope-card" onclick="openLetter()">
       <div class="envelope-card-flap"></div>
       
-      <!-- Inside Paper (slides up out of envelope pocket) -->
       <div class="letter-paper">
         <h3 class="paper-title">Untuk Junii ❤️</h3>
         <p class="paper-text" id="letterText"></p>
@@ -952,66 +909,38 @@ font-family:'Caveat', cursive;
   </div>
 </section>
 
-<!-- ================= MEMORIES SECTION ================= -->
 <section class="section fade-up">
   <h2 class="title">Our Memories 📸</h2>
   <div class="polaroid-grid">
-    <div class="polaroid-item" onclick="openGallery(0)"><img src="foto1.jpg"><p>Photobooth pertama kita ❤️</p></div>
-    <div class="polaroid-item" onclick="openGallery(1)"><img src="foto2.jpg"><p>Senyum favoritku selalu 😍</p></div>
+    <div class="polaroid-item" onclick="openGallery(0)"><img src="foto1.jpg"><p>Orang yang akan selalu aku banggakan 🤍</p></div>
+    <div class="polaroid-item" onclick="openGallery(1)"><img src="foto2.jpg"><p>Terima kasih sudah menjadi bagian dari cerita hidupku</p></div>
     <div class="polaroid-item" onclick="openGallery(2)"><img src="foto3.jpg"><p>Hari yang tak terlupakan 💕</p></div>
-    <div class="polaroid-item" onclick="openGallery(3)"><img src="foto4.jpg"><p>Bersamamu selalu hangat 🌸</p></div>
-    <div class="polaroid-item" onclick="openGallery(4)"><img src="foto5.jpg"><p>Kenangan yang kusimpan rapi ❤️</p></div>
-    <div class="polaroid-item" onclick="openGallery(5)"><img src="foto6.jpg"><p>Bahagia yang sangat sederhana ✨</p></div>
-    <div class="polaroid-item" onclick="openGallery(6)"><img src="foto7.jpg"><p>Suka sekali senyuman ini 💖</p></div>
-    <div class="polaroid-item" onclick="openGallery(7)"><img src="foto8.jpg"><p>Terima kasih sudah datang ya ❤️</p></div>
-    <div class="polaroid-item" onclick="openGallery(8)"><img src="foto9.jpg"><p>Semoga selalu melangkah bersama 🌹</p></div>
-    <div class="polaroid-item" onclick="openGallery(9)"><img src="foto10.jpg"><p>I Love You More ❤️</p></div>
+    <div class="polaroid-item" onclick="openGallery(3)"><img src="foto4.jpg"><p>Favoritku, dari dulu hingga sekarang🌸</p></div>
+    <div class="polaroid-item" onclick="openGallery(4)"><img src="foto5.jpg"><p>Satu foto, seribu kenangan❤️</p></div>
+    <div class="polaroid-item" onclick="openGallery(5)"><img src="foto6.jpg"><p>Kita lucu juga ya kalau dipikir-pikir🤣❤️</p></div>
+    <div class="polaroid-item" onclick="openGallery(6)"><img src="foto7.jpg"><p>Senyummu selalu jadi pemandangan favoritku💖</p></div>
+    <div class="polaroid-item" onclick="openGallery(7)"><img src="foto8.jpg"><p>Semoga selalu melangkah bersama 🌹</p></div>
+    <div class="polaroid-item" onclick="openGallery(8)"><img src="foto9.jpg"><p>i'm proud of you</p></div>
+    <div class="polaroid-item" onclick="openGallery(9)"><img src="foto10.jpg"><p>❤️I Love You More ❤️</p></div>
   </div>
 </section>
 
 <section class="section fade-up">
-
-<h2 class="title">
-100 Reasons Why I Love You ❤️
-</h2>
-
-<div class="reason-box">
-
-<p id="reasonText">
-Klik tombol di bawah ❤️
-</p>
-
-<button class="wish-btn"
-onclick="showReason()">
-
-❤️ Tampilkan Alasan
-
-</button>
-
-</div>
-
+  <h2 class="title">100 Reasons Why I Love You ❤️</h2>
+  <div class="reason-box">
+    <p id="reasonText">Klik tombol di bawah ❤️</p>
+    <button class="wish-btn" onclick="showReason()">❤️ </button>
+  </div>
 </section>
+
 <section class="section fade-up ending">
-
-<h2 class="title">
-For The End ❤️
-</h2>
-
-<p>
-Terima kasih sudah hadir
-di hidupku.
-
-Terima kasih sudah menjadi
-bagian dari cerita yang indah.
-
-Semoga semua langkahmu
-selalu dipenuhi kebahagiaan.
-</p>
-
-<h3>
-I Love You Always ❤️
-</h3>
-
+  <h2 class="title">For The End ❤️</h2>
+  <p>
+    Terima kasih sudah hadir di hidupku.<br>
+    Terima kasih sudah menjadi bagian dari cerita yang indah.<br>
+    Semoga semua langkahmu selalu dipenuhi kebahagiaan.
+  </p>
+  <h3>I Love You Always ❤️</h3>
 </section>
 
 <div id="lightbox" class="lightbox" onclick="closeGallery()">
@@ -1020,8 +949,7 @@ I Love You Always ❤️
 </div>
 
 <script>
-/* ================= AUDIO SYNTHESIS SYSTEM (NO EMBEDDED AUDIO FILES NEEDED) ================= */
-// Menggunakan Web Audio API untuk mensintesis efek suara yang sangat nyata
+/* ================= AUDIO SYNTHESIS SYSTEM ================= */
 let audioCtx;
 function initAudio() {
   if (!audioCtx) {
@@ -1029,7 +957,6 @@ function initAudio() {
   }
 }
 
-// 1. Suara Retakan Segel Lilin / Kertas Robek (Wax Seal Crack Sound)
 function playCrackSound() {
   initAudio();
   if (!audioCtx) return;
@@ -1055,12 +982,10 @@ function playCrackSound() {
   } catch(e) { console.log(e); }
 }
 
-// 2. Suara Tiupan Lilin & Lonceng Ajaib (Blow out Whoosh + Spark Magic Chime)
 function playBlowAndSparkSound() {
   initAudio();
   if (!audioCtx) return;
   try {
-    // A. Sintesis Tiupan Angin (Whoosh Noise)
     const bufferSize = audioCtx.sampleRate * 0.4;
     const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
     const data = buffer.getChannelData(0);
@@ -1080,7 +1005,6 @@ function playBlowAndSparkSound() {
     gainNode.connect(audioCtx.destination);
     noise.start();
 
-    // B. Sintesis Suara Lonceng Ajaib Naik (Ascending Magical Chime Spark)
     setTimeout(() => {
       const chimeGain = audioCtx.createGain();
       chimeGain.connect(audioCtx.destination);
@@ -1100,7 +1024,6 @@ function playBlowAndSparkSound() {
   } catch(e) { console.log(e); }
 }
 
-
 /* ================= BACKGROUND TWINKLE STARS GENERATOR ================= */
 const starContainer = document.getElementById("starContainer");
 const totalStars = 25;
@@ -1117,12 +1040,10 @@ for(let i=0; i<totalStars; i++) {
   starContainer.appendChild(star);
 }
 
-
-/* ================= SLIDESHOW CONTROLLER (CROSS-FADE HERO) ================= */
+/* ================= SLIDESHOW CONTROLLER ================= */
 const photos = ["foto1.jpg","foto2.jpg","foto3.jpg","foto4.jpg","foto5.jpg","foto6.jpg","foto7.jpg","foto8.jpg","foto9.jpg","foto10.jpg"];
 const slideshow = document.getElementById('slideshow');
 
-// Membuat slide HTML secara dinamis untuk efek fade yang halus
 photos.forEach((photo, idx) => {
   const slide = document.createElement('div');
   slide.classList.add('hero-slide');
@@ -1134,11 +1055,12 @@ photos.forEach((photo, idx) => {
 let currentSlideIdx = 0;
 const slides = document.querySelectorAll('.hero-slide');
 setInterval(() => {
-  slides[currentSlideIdx].classList.remove('active');
-  currentSlideIdx = (currentSlideIdx + 1) % slides.length;
-  slides[currentSlideIdx].classList.add('active');
-}, 5000); // Berganti secara mulus setiap 5 detik
-
+  if(slides.length > 0) {
+    slides[currentSlideIdx].classList.remove('active');
+    currentSlideIdx = (currentSlideIdx + 1) % slides.length;
+    slides[currentSlideIdx].classList.add('active');
+  }
+}, 5000);
 
 /* ================= MUSIC AUDIO PLAYBACK ================= */
 const music = document.getElementById("bgMusic");
@@ -1151,7 +1073,6 @@ musicBtn.onclick = () => {
   if(!playing){ music.play(); musicBtn.innerHTML = "⏸"; playing = true; }
   else{ music.pause(); musicBtn.innerHTML = "🎵"; playing = false; }
 };
-
 
 /* ================= OPEN COVER ENVELOPE ================= */
 function openGift(){
@@ -1167,102 +1088,55 @@ function openGift(){
 
   setTimeout(() => {
     openingPage.style.display = "none";
-    window.scrollTo(0, 0);
   }, 1200);
 }
 
-
-/* ================= REALISTIC MICROPHONE BLOWING DETECTOR ================= */
-let micStream = null;
-let micContext = null;
-let micAnalyser = null;
-let micModeActive = false;
-let animationFrameId = null; // Untuk mengontrol stop-start animasi deteksi
-
-function toggleMicMode() {
-  initAudio();
-  const btn = document.getElementById("micToggleBtn");
-  const textSpan = document.getElementById("micBtnText");
-  
-  if (micModeActive) {
-    // Matikan mic
-    if (micStream) {
-      micStream.getTracks().forEach(track => track.stop());
-    }
-    micModeActive = false;
-    btn.classList.remove("active");
-    textSpan.innerHTML = "Aktifkan Tiupan Mikrofon";
-  } else {
-    // Meminta izin microphone
-    navigator.mediaDevices.getUserMedia({ audio: true })
-      .then(stream => {
-        micStream = stream;
-        micContext = new (window.AudioContext || window.webkitAudioContext)();
-        const source = micContext.createMediaStreamSource(stream);
-        micAnalyser = micContext.createAnalyser();
-        micAnalyser.fftSize = 512;
-        source.connect(micAnalyser);
-        
-        micModeActive = true;
-        btn.classList.add("active");
-        textSpan.innerHTML = "Mikrofon Aktif 🎙️ Tiup Layarmu!";
-        
-        detectMicBlow();
-      })
-      .catch(err => {
-        alert("Akses mikrofon ditolak atau tidak didukung di browsermu. Gunakan tombol 'Tiup Lilin' saja ya.");
-        console.log(err);
-      });
-  }
-}
-
-function detectMicBlow() {
-  console.log("detectMicBlow berjalan");
-
-  if (!micModeActive) return;
-
-  const data = new Uint8Array(micAnalyser.fftSize);
-  micAnalyser.getByteTimeDomainData(data);
-
-  let volume = 0;
-  for(let i = 0; i < data.length; i++){
-      volume += Math.abs(data[i] - 128);
-  }
-  volume /= data.length;
-
-  console.log("Volume terdeteksi:", volume); // Untuk memantau volume di console log
-
-  // PERBAIKAN: Mengubah ambang batas dari 58 menjadi kisaran 15 - 20 agar lebih sensitif
-  if(volume > 15){ 
-      blowCandleManual();
-      toggleMicMode(); // Matikan mic setelah berhasil ditiup
-      return;
-  }
-
-  requestAnimationFrame(detectMicBlow);
-}
-
+/* ================= FIXED GENERATOR KERTAS CONFETTI BERWARNA ================= */
 function blowCandleManual() {
-  initAudio();
-  blowCandle();
-}
-
-function blowCandle(){
-  document.getElementById("flame").innerHTML = "💨";
-  document.getElementById("flame").style.filter = "none";
-  document.getElementById("flame").style.transform = "scale(0.8) translateY(10px)";
-  document.getElementById("wishMessage").style.display = "block";
+  const flame = document.getElementById("flame");
+  if (flame) {
+    flame.innerHTML = "💨";
+    flame.style.filter = "none";
+    flame.style.transform = "scale(0.8) translateY(10px)";
+  }
   
-  playBlowAndSparkSound(); // Bunyi Whoosh tiup & chime magis berkilau
+  const wishMsg = document.getElementById("wishMessage");
+  if (wishMsg) {
+    wishMsg.style.display = "block";
+  }
   
-confetti({
-particleCount:400,
-spread:180,
-origin:{y:0.6}
-});
+  try { playBlowAndSparkSound(); } catch(e){}
+  
+  const warnaKertas = ['#ff6b6b', '#ffb6c1', '#ffd1dc', '#fff176', '#80deea', '#b39ddb', '#ff4081', '#00e676', '#a29bfe', '#fd79a8'];
+  
+  for (let i = 0; i < 150; i++) {
+    const kertas = document.createElement('div'); 
+    kertas.classList.add('kertas-confetti');
+    
+    kertas.style.backgroundColor = warnaKertas[Math.floor(Math.random() * warnaKertas.length)];
+    kertas.style.left = (Math.random() * 100) + 'vw';
+    kertas.style.width = (8 + Math.random() * 12) + 'px';
+    kertas.style.height = (8 + Math.random() * 12) + 'px';
+    
+    kertas.style.animationDuration = (1.5 + Math.random() * 2.5) + 's';
+    kertas.style.animationDelay = (Math.random() * 0.4) + 's';
+    
+    document.body.appendChild(kertas);
+    
+    setTimeout(() => { kertas.remove(); }, 3000);
+  }
 
+  if (typeof window.confetti === 'function') {
+    try {
+      window.confetti({
+        particleCount: 150,
+        spread: 80,
+        origin: { y: 0.6 },
+        colors: warnaKertas
+      });
+    } catch(err) { console.log("Library confetti error, fallback ke CSS murni aman.", err); }
+  }
 }
-
 
 /* ================= COUNTER LOGIC KRONOLOGIS ================= */
 const now = new Date();
@@ -1279,12 +1153,10 @@ document.getElementById("daysTogether").innerHTML = "Komitmen indah yang kita ja
 const daysMeeting = Math.floor((now - startMeetingDate) / (1000 * 60 * 60 * 24));
 document.getElementById("firstMeeting").innerHTML = "Pertama kali semesta mempertemukan tatap mata dan senyum kita secara nyata, momen itu sudah berlalu selama <b>" + daysMeeting + " hari</b>.";
 
-// COUNTDOWN ULANG TAHUN KE-23
 let nextBirthday = new Date(now.getFullYear(), 5, 29);
 if(now > nextBirthday){ nextBirthday.setFullYear(nextBirthday.getFullYear() + 1); }
 const birthdayDays = Math.ceil((nextBirthday - now) / (1000 * 60 * 60 * 24));
 document.getElementById("birthdayCountdown").innerHTML = "Hari yang istimewa bagimu dan juga bagiku, bersiap menyambut usia barumu yang ke-23 dalam <b>" + birthdayDays + " hari</b> lagi.";
-
 
 /* ================= INTERACTIVE 3D ENVELOPE SURAT CINTA ================= */
 let letterWritten = false;
@@ -1293,12 +1165,11 @@ function openLetter(){
   initAudio();
   const envelope = document.querySelector(".envelope-card");
   
-  if (envelope.classList.contains("open")) return; // Jika sudah terbuka, abaikan klik ulang
+  if (envelope.classList.contains("open")) return; 
   
-  playCrackSound(); // Play paper unfolding sound
+  playCrackSound(); 
   envelope.classList.add("open");
   
-  // Menunggu kertas selesai naik (1 detik) sebelum memulai ketikan
   setTimeout(() => {
     writeLetterText();
   }, 1000);
@@ -1311,7 +1182,8 @@ function writeLetterText() {
   const textBox = document.getElementById("letterText");
   textBox.innerHTML = "";
   
-  const text = "Di hari yang spesial ini, aku cuma mau bilang…\nselamat ulang tahun.\n\nSemoga semua hal baik selalu mengikuti kamu,\nsemoga semua yang kamu perjuangkan pelan-pelan bisa jadi kenyataan,\ndan semoga kamu tetap jadi pribadi yang kuat, meskipun dunia kadang nggak selalu berjalan sebaik yang kamu harapkan.\n\nTerima kasih sudah pernah hadir dan jadi bagian dari cerita hidup aku,\nmeskipun mungkin nggak semua cerita kita berakhir seperti yang kita bayangkan dulu.\n\nHari ini harusnya tentang kamu—tentang senyummu,\ntentang harapan baru yang mungkin lagi kamu simpan, dan\ntentang kesempatan untuk memulai lagi dengan hati yang lebih tenang.\n\nAku nggak tahu apa yang akan terjadi setelah ini, tapi aku benar-benar berharap kamu bahagia.\nBukan cuma hari ini, tapi juga di hari-hari kamu yang selanjutnya.\n\nHappy birthday…\nsemoga semesta selalu baik sama kamu. 🎉";
+  const text = "Di hari yang spesial ini, aku cuma mau bilang...\n\nselamat ulang tahun, sayang. ❤️\n\nTerima kasih karena sudah hadir di hidup aku dan menjadi salah satu alasan kenapa hari-hari terasa lebih indah.\n\nSemoga di usia yang baru ini, semua doa yang kamu simpan diam-diam bisa satu per satu menemukan jalannya untuk menjadi nyata.\nSemoga langkahmu selalu dipenuhi kebahagiaan, kesehatan, dan orang-orang yang tulus menyayangimu.\n\nAku tahu hidup nggak selalu mudah.\nAda hari-hari yang melelahkan, ada mimpi yang membutuhkan waktu untuk diwujudkan, dan ada perjuangan yang kadang membuatmu ingin menyerah.\nTapi percayalah, sejauh apa pun perjalananmu, kamu adalah orang yang kuat dan hebat.\n\nAku bangga sama semua usaha yang sudah kamu lakukan sampai hari ini.\nDan aku berharap, apa pun yang terjadi nanti, kamu selalu punya alasan untuk tersenyum dan percaya bahwa hal-hal baik sedang menunggumu di depan.\n\nTerima kasih untuk setiap tawa, perhatian, cerita, dan kenangan yang sudah kita buat bersama.\nSetiap momen bersamamu adalah bagian yang selalu aku syukuri.\n\nHari ini adalah hari tentang kamu.\nTentang seseorang yang begitu berharga di hati aku.\nTentang seseorang yang berhasil membuat dunia terasa lebih hangat hanya dengan kehadirannya.\n\nSelamat ulang tahun, Junii. 🎂❤️\nSemoga tahun ini menjadi salah satu tahun terbaik dalam hidupmu.\nDan semoga kita masih bisa membuat lebih banyak kenangan indah bersama.\n\nI love you more than words can ever explain. ❤️";
+
 
   let i = 0;
   function typeWriter(){
@@ -1328,20 +1200,16 @@ function writeLetterText() {
   typeWriter();
 }
 
-
 /* ================= POLAROID 3D PARALLAX TILT EFFECT ================= */
-// Membuat polaroid bergerak miring secara realistis mengikuti sumbu kursor mouse
 document.querySelectorAll('.polaroid-item').forEach(item => {
   item.addEventListener('mousemove', e => {
     const rect = item.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
     
-    // Titik pusat polaroid card
     const xc = rect.width / 2;
     const yc = rect.height / 2;
     
-    // Menghitung kemiringan berdasarkan kursor
     const angleX = (yc - y) / 10; 
     const angleY = (x - xc) / 10;
     
@@ -1349,10 +1217,9 @@ document.querySelectorAll('.polaroid-item').forEach(item => {
   });
   
   item.addEventListener('mouseleave', () => {
-    item.style.transform = ''; // Mereset posisi asal miring alami
+    item.style.transform = ''; 
   });
 });
-
 
 /* ================= FADE-UP SCROLL ANIMATION ================= */
 const fadeElements = document.querySelectorAll('.fade-up');
@@ -1367,7 +1234,6 @@ function handleScroll() {
 window.addEventListener('scroll', handleScroll);
 window.addEventListener('load', handleScroll);
 
-
 /* ================= PARTIKEL HATI & BUNGA JATUH ================= */
 function createHeart(){
   const heart = document.createElement("div");
@@ -1380,7 +1246,6 @@ function createHeart(){
   setTimeout(() => { heart.remove(); }, 7000);
 }
 setInterval(createHeart, 250);
-
 
 /* ================= LIGHTBOX GALLERY ================= */
 let currentIndex = 0;
@@ -1395,39 +1260,112 @@ function closeGallery(){
 }
 
 const reasons = [
-
-"Karena senyummu menenangkan ❤️",
-
-"Karena kamu selalu berusaha",
-
-"Karena kamu membuat hari biasa menjadi istimewa",
-
-"Karena kamu perhatian",
-
-"Karena kamu sabar",
-
-"Karena kamu lucu",
-
-"Karena kamu adalah rumah",
-
-"Karena kamu membuatku merasa dicintai",
-
-"Karena kamu selalu mendukungku",
-
-"Karena aku mencintaimu"
-
+  "Karena senyummu menenangkan ❤️",
+  "Karena kamu selalu berusaha",
+  "Karena kamu membuat hari biasa menjadi istimewa",
+  "Karena kamu perhatian",
+  "Karena kamu sabar",
+  "Karena kamu lucu",
+  "Karena kamu adalah rumah",
+  "Karena kamu membuatku merasa dicintai",
+  "Karena kamu selalu mendukungku",
+  "Karena aku mencintaimu",
+  "Karena caramu memandangku membuatku nyaman",
+  "Karena kamu selalu ada saat aku membutuhkan",
+  "Karena suaramu menenangkan pikiranku",
+  "Karena kamu mengajariku arti ketulusan",
+  "Karena kamu membuatku ingin menjadi lebih baik",
+  "Karena kamu menerima kekuranganku",
+  "Karena kamu menghargai hal-hal kecil",
+  "Karena kamu selalu berusaha memahami aku",
+  "Karena tawamu menular",
+  "Karena kamu membuatku merasa aman",
+  "Karena kamu begitu tulus",
+  "Karena kamu tidak pernah menyerah dengan mudah",
+  "Karena kamu membuatku percaya pada cinta",
+  "Karena kamu selalu jujur",
+  "Karena kamu menghormati perasaanku",
+  "Karena kamu membuatku tersenyum tanpa alasan",
+  "Karena kamu mengingat hal-hal kecil tentangku",
+  "Karena kamu membuat dunia terasa lebih indah",
+  "Karena kamu adalah orang yang bisa kupercaya",
+  "Karena kamu membuatku merasa berharga",
+  "Karena kamu selalu menyemangatiku",
+  "Karena kamu memiliki hati yang baik",
+  "Karena kamu selalu mendengarkanku",
+  "Karena kamu membuatku merasa dimengerti",
+  "Karena kamu menyayangi orang-orang di sekitarmu",
+  "Karena kamu memiliki mimpi dan berani mengejarnya",
+  "Karena kamu tidak takut menjadi dirimu sendiri",
+  "Karena kamu membuatku merasa tenang",
+  "Karena kamu selalu menghargai usahaku",
+  "Karena kamu membuat setiap momen terasa spesial",
+  "Karena kamu tidak pernah bosan membuatku tertawa",
+  "Karena kamu menginspirasiku",
+  "Karena kamu membuatku merasa cukup",
+  "Karena kamu mengajarkanku tentang kesabaran",
+  "Karena kamu membuatku merasa istimewa",
+  "Karena kamu selalu memikirkan orang lain",
+  "Karena kamu memiliki semangat yang luar biasa",
+  "Karena kamu membuatku merasa diterima",
+  "Karena kamu memiliki cara unik melihat dunia",
+  "Karena kamu membuat hidupku lebih berwarna",
+  "Karena kamu selalu memberikan harapan",
+  "Karena kamu membuatku merasa tenang saat gelisah",
+  "Karena kamu selalu mencoba memahami sudut pandangku",
+  "Karena kamu membuatku merasa tidak sendirian",
+  "Karena kamu adalah teman terbaikku",
+  "Karena kamu adalah tempatku bercerita",
+  "Karena kamu adalah tempatku pulang",
+  "Karena kamu membuatku merasa aman menjadi diriku sendiri",
+  "Karena kamu selalu punya cara membuatku tersenyum",
+  "Karena kamu menghargai kejujuran",
+  "Karena kamu tidak pernah berhenti belajar",
+  "Karena kamu memiliki hati yang lembut",
+  "Karena kamu selalu berusaha memperbaiki keadaan",
+  "Karena kamu mengingat hal-hal yang penting bagiku",
+  "Karena kamu membuatku merasa dicintai setiap hari",
+  "Karena kamu selalu menghormati keputusanku",
+  "Karena kamu membuatku merasa berarti",
+  "Karena kamu selalu percaya padaku",
+  "Karena kamu membuatku berani bermimpi",
+  "Karena kamu selalu ada dalam doaku",
+  "Karena kamu membuatku merasa lebih kuat",
+  "Karena kamu adalah alasan banyak senyumku",
+  "Karena kamu membuat waktu terasa lebih cepat berlalu",
+  "Karena kamu membuat jarak terasa dekat",
+  "Karena kamu selalu berusaha membahagiakanku",
+  "Karena kamu begitu berharga bagiku",
+  "Karena kamu membuatku merasa diprioritaskan",
+  "Karena kamu selalu menghargai kehadiranku",
+  "Karena kamu memiliki cara bicara yang menenangkan",
+  "Karena kamu membuatku jatuh cinta berkali-kali",
+  "Karena kamu membuatku percaya bahwa kebahagiaan itu nyata",
+  "Karena kamu selalu menunjukkan kepedulian",
+  "Karena kamu tidak pernah lelah mendukungku",
+  "Karena kamu membuatku merasa dicintai apa adanya",
+  "Karena kamu selalu membawa energi positif",
+  "Karena kamu membuat kenangan indah bersamaku",
+  "Karena kamu selalu menghargai perbedaan",
+  "Karena kamu membuatku merasa spesial tanpa perlu alasan",
+  "Karena kamu adalah bagian terindah dari hariku",
+  "Karena kamu membuatku belajar mencintai dengan tulus",
+  "Karena kamu selalu berusaha menjadi yang terbaik",
+  "Karena kamu membuatku merasa nyaman dalam diam",
+  "Karena kamu selalu punya tempat di hatiku",
+  "Karena kamu membuat hidupku lebih bermakna",
+  "Karena kamu adalah alasan aku bersyukur hari ini",
+  "Karena bersamamu aku merasa lengkap",
+  "Karena kamu adalah cerita favoritku",
+  "Karena kamu adalah doa yang menjadi nyata",
+  "Karena aku selalu memilihmu, setiap hari",
+  "Karena aku mencintaimu lebih dari yang bisa kuungkapkan dengan kata-kata ❤️"
 ];
-
 function showReason(){
-
-const random =
-reasons[Math.floor(Math.random()*reasons.length)];
-
-document.getElementById("reasonText")
-.innerHTML = random;
-
+  const random = reasons[Math.floor(Math.random()*reasons.length)];
+  document.getElementById("reasonText").innerHTML = random;
 }
 </script>
-</div>
+
 </body>
 </html>
